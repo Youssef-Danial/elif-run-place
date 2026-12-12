@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070b">
+<title>elif player</title>
+<style>
+  html,body{margin:0;height:100%;background:#05070b;overflow:hidden}
+  #app{border:0;width:100%;height:100%;display:block;background:#05070b}
+  #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;background:#05070b;color:#9fb0c7;font:14px/1.4 system-ui,-apple-system,Segoe UI,Arial;z-index:2;transition:opacity .25s}
+  #load .dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 12px #22c55e;animation:p 1s ease-in-out infinite}
+  @keyframes p{50%{opacity:.35;transform:scale(.85)}}
+  #load a{color:#4ade80;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div id="load"><span class="dot"></span><span>جارٍ تحميل elif…</span></div>
+<iframe id="app" title="elif player" allow="autoplay; fullscreen; picture-in-picture; encrypted-media"></iframe>
+<script>
+(function(){
+  var base='https://my-video-player.nothinmatte.workers.dev';
+  var p=location.pathname+location.search+location.hash;
+  if(p==='/'||p==='')p='';
+  var f=document.getElementById('app'), l=document.getElementById('load');
+  f.setAttribute('allowfullscreen','');
+  f.src=base+p;
+  f.addEventListener('load',function(){ if(l){ l.style.opacity='0'; setTimeout(function(){ if(l&&l.parentNode)l.parentNode.removeChild(l); },260); } });
+  setTimeout(function(){ if(l){ l.innerHTML='<a href="'+base+p+'" target="_blank" rel="noopener">افتح المشغّل في نافذة جديدة</a>'; } },10000);
+})();
+</script>
+</body>
+</html>
